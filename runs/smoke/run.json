@@ -1,0 +1,28 @@
+{
+ "name": "smoke",
+ "model": "yolo26n.pt",
+ "schedule": "linear",
+ "decay": 0.2,
+ "lpft": 0,
+ "args": {
+  "data": "data/coco8/data.yaml",
+  "epochs": 3,
+  "imgsz": 320,
+  "device": 0,
+  "plots": true
+ },
+ "data_sha256": "fec36addb5c113e0cec69d95b5f14c1f83320fcb7bfdd89048221aff82d28482",
+ "data_splits_sha256": {
+  "train": "01a6cbcc2fafde5f5bf5704bddf6795ada6477d24a0c055d7c49fb80a4f214c3",
+  "val": "1e68b9274e3d83f409286523f50ab9b614ef5a0b7a5bc8dba8f2d457770f297d"
+ },
+ "env": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "ultralytics": "8.4.226",
+  "device": "Tesla T4",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "git": "e077e8a-dirty"
+ },
+ "minutes": 0.57
+}

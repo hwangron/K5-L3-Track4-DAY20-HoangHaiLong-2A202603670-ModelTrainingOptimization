@@ -1,0 +1,64 @@
+{
+ "name": "lpft_s0",
+ "model": "yolo26n.pt",
+ "schedule": "linear",
+ "decay": 0.2,
+ "lpft": 10,
+ "args": {
+  "data": "data/construction-ppe/data.yaml",
+  "epochs": 30,
+  "imgsz": 640,
+  "batch": 16,
+  "optimizer": "AdamW",
+  "lr0": 0.002,
+  "device": 0,
+  "workers": 4,
+  "seed": 0,
+  "plots": true
+ },
+ "data_sha256": "78863207ab8e02cefcaca7da582c8d509c9c16aa33818c61840c1b4823208a1f",
+ "data_splits_sha256": {
+  "train": "b460e039f1c9f1271b6659c0b99d54d10ec7bd2215fd9ccaac7ca2691cb428e6",
+  "val": "ed3bc8c619df674cc888d2c7486033d31c0eb9e77785621ce738777caa9dc83c"
+ },
+ "freeze_layers": 10,
+ "ft_lr_mult": 0.1,
+ "env": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "ultralytics": "8.4.226",
+  "device": "Tesla T4",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "git": "e077e8a-dirty"
+ },
+ "stages": {
+  "stage1": {
+   "data": "data/construction-ppe/data.yaml",
+   "epochs": 10,
+   "imgsz": 640,
+   "batch": 16,
+   "optimizer": "AdamW",
+   "lr0": 0.002,
+   "device": 0,
+   "workers": 4,
+   "seed": 0,
+   "plots": true,
+   "freeze": 10
+  },
+  "stage2": {
+   "data": "data/construction-ppe/data.yaml",
+   "epochs": 20,
+   "imgsz": 640,
+   "batch": 16,
+   "optimizer": "AdamW",
+   "lr0": 0.0002,
+   "device": 0,
+   "workers": 4,
+   "seed": 0,
+   "plots": true,
+   "freeze": null,
+   "warmup_epochs": 0
+  }
+ },
+ "minutes": 4.41
+}
